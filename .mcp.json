@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "kicad": {
+      "command": "/opt/homebrew/bin/uvx",
+      "args": ["--from", "mcp-server-kicad", "mcp-server-kicad"],
+      "env": {
+        "KICAD_SCH_PATH": "/Users/wehbucci/Documents/UWaterloo/Capstone/quicklock-hardware/harness-pcb/harness-pcb.kicad_sch",
+        "KICAD_PCB_PATH": "/Users/wehbucci/Documents/UWaterloo/Capstone/quicklock-hardware/harness-pcb/harness-pcb.kicad_pcb",
+        "KICAD_OUTPUT_DIR": "/Users/wehbucci/Documents/UWaterloo/Capstone/quicklock-hardware/harness-pcb"
+      }
+    },
+    "pcbparts": {
+      "type": "http",
+      "url": "https://pcbparts.dev/mcp"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+# KiCad lock files (created while a project/file is open)
+~*.lck
+*.lck
+
+# KiCad backups and autosaves
+*-backups/
+_autosave-*
+\#auto_saved_files#
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.kicad_sym-bak
+*.sch-bak
+*.bak
+*.bck
+*.000
+*-save.pro
+*-save.kicad_pcb
+*~
+
+# KiCad per-user local settings (window layout, visibility, last-used tools)
+*.kicad_prl
+
+# KiCad footprint cache (regenerated automatically)
+fp-info-cache
+
+# Autorouter intermediates (Freerouting / Specctra)
+*.dsn
+*.ses
+*.rules
+
+# Netlist intermediates
+*.net
+
+# macOS
+.DS_Store
+
+# Claude Code personal settings
+.claude/settings.local.json
