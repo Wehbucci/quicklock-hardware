@@ -8631,6 +8631,184 @@
 			)
 		)
 		(embedded_fonts no)
+	)
+		(symbol "Jumper:SolderJumper_2_Open"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "JP"
+			(at 0 2.032 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SolderJumper_2_Open"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 -7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 0 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "solder jumper SPST"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SolderJumper*Open*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "SolderJumper_2_Open_0_1"
+			(polyline
+				(pts
+					(xy -0.254 1.016) (xy -0.254 -1.016)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -0.254 -1.016)
+				(mid -1.2656 0)
+				(end -0.254 1.016)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(arc
+				(start 0.254 1.016)
+				(mid 1.2656 0)
+				(end 0.254 -1.016)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 1.016) (xy 0.254 -1.016)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "SolderJumper_2_Open_1_1"
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 3.81)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
 	))
 	(symbol
 	(lib_name "RF_Module:ESP32-WROOM-32E")
@@ -15822,6 +16000,233 @@
 		)
 	)
 )
+	(symbol
+	(lib_name "Jumper:SolderJumper_2_Open")
+	(lib_id "Jumper:SolderJumper_2_Open")
+	(at 495.3 320.04 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "698e2b69-5e42-4b0d-8602-a24747baa2b7")
+	(property "Reference" "JP1"
+		(at 495.3 316.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "JTAG VDD (open)"
+		(at 495.3 323.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+		(at 495.3 320.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 495.3 320.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(pin "1"
+	(uuid "d152c777-617a-499c-9925-4ec6a2dfb027")
+)
+	(pin "2"
+	(uuid "513a8f38-c65b-4502-8df4-20e70e84efa2")
+)
+	(instances
+		(project "harness-pcb"
+			(path "/6c2b2bd5-c728-4dfe-88c5-04a27121fbf5"
+				(reference "JP1")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol
+	(lib_name "Connector:TestPoint")
+	(lib_id "Connector:TestPoint")
+	(at 539.75 374.65 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "e663c49c-19c3-467d-b5e1-d1e0e7fd7ace")
+	(property "Reference" "TP6"
+		(at 539.75 370.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "BELT_SENSE"
+		(at 539.75 378.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+		(at 539.75 374.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 539.75 374.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(pin "1"
+	(uuid "f755cd10-141c-47f9-a93c-e3a40d1a645f")
+)
+	(instances
+		(project "harness-pcb"
+			(path "/6c2b2bd5-c728-4dfe-88c5-04a27121fbf5"
+				(reference "TP6")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol
+	(lib_name "Connector:TestPoint")
+	(lib_id "Connector:TestPoint")
+	(at 554.99 374.65 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "003010fc-2789-4189-bba8-426618c00ae6")
+	(property "Reference" "TP7"
+		(at 554.99 370.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "BUZZER_PWM"
+		(at 554.99 378.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+		(at 554.99 374.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 554.99 374.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(pin "1"
+	(uuid "2c9d9705-db8d-4ce4-beb7-7453d6a800e9")
+)
+	(instances
+		(project "harness-pcb"
+			(path "/6c2b2bd5-c728-4dfe-88c5-04a27121fbf5"
+				(reference "TP7")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol
+	(lib_name "Connector:TestPoint")
+	(lib_id "Connector:TestPoint")
+	(at 570.23 374.65 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "33877def-c126-4cc8-b016-9a2e3fa9069f")
+	(property "Reference" "TP8"
+		(at 570.23 370.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "IMU_INT1"
+		(at 570.23 378.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+		(at 570.23 374.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 570.23 374.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(pin "1"
+	(uuid "50694cbb-42ae-4a05-ba1b-ccf8a9222af0")
+)
+	(instances
+		(project "harness-pcb"
+			(path "/6c2b2bd5-c728-4dfe-88c5-04a27121fbf5"
+				(reference "TP8")
+				(unit 1)
+			)
+		)
+	)
+)
 	(symbol_instances
 		(path "/6c2b2bd5-c728-4dfe-88c5-04a27121fbf5/feb3003d-d50f-485c-82b5-4472c7f389f2"
 			(reference "U7")
@@ -16434,6 +16839,30 @@
 			(unit 1)
 			(value "V3=VCC (3.3V mode)")
 			(footprint "NetTie:NetTie-2_SMD_Pad0.5mm")
+		)
+		(path "/6c2b2bd5-c728-4dfe-88c5-04a27121fbf5/698e2b69-5e42-4b0d-8602-a24747baa2b7"
+			(reference "JP1")
+			(unit 1)
+			(value "JTAG VDD (open)")
+			(footprint "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm")
+		)
+		(path "/6c2b2bd5-c728-4dfe-88c5-04a27121fbf5/e663c49c-19c3-467d-b5e1-d1e0e7fd7ace"
+			(reference "TP6")
+			(unit 1)
+			(value "BELT_SENSE")
+			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+		)
+		(path "/6c2b2bd5-c728-4dfe-88c5-04a27121fbf5/003010fc-2789-4189-bba8-426618c00ae6"
+			(reference "TP7")
+			(unit 1)
+			(value "BUZZER_PWM")
+			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+		)
+		(path "/6c2b2bd5-c728-4dfe-88c5-04a27121fbf5/33877def-c126-4cc8-b016-9a2e3fa9069f"
+			(reference "TP8")
+			(unit 1)
+			(value "IMU_INT1")
+			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
 		)
 )
 	(wire
@@ -17315,16 +17744,6 @@
 		(type default)
 	)
 	(uuid "adbf7e53-4d1f-4453-9209-500c27f562bf")
-)
-	(wire
-	(pts
-		(xy 514.35 335.28) (xy 511.81 335.28)
-	)
-	(stroke
-		(width 0)
-		(type default)
-	)
-	(uuid "2c3b4d11-7b8e-4174-8883-b968669b4eb6")
 )
 	(wire
 	(pts
@@ -19286,6 +19705,66 @@
 	)
 	(uuid "767fd6ac-ba04-4656-af1e-6daa7337a867")
 )
+	(wire
+	(pts
+		(xy 514.35 335.28) (xy 511.81 335.28)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "9352231c-1db4-41ad-904e-b6e0cd3dc125")
+)
+	(wire
+	(pts
+		(xy 500.38 320.04) (xy 502.92 320.04)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "7281625a-f0f4-4e73-91f6-64bef9389d28")
+)
+	(wire
+	(pts
+		(xy 490.22 320.04) (xy 487.68 320.04)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "7d1fc5e8-2a85-4377-b6a3-e3dac4a54282")
+)
+	(wire
+	(pts
+		(xy 539.75 374.65) (xy 539.75 377.19)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "684d64f1-93b1-484d-b01b-44e440209032")
+)
+	(wire
+	(pts
+		(xy 554.99 374.65) (xy 554.99 377.19)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "7e240eb7-d790-4536-bef5-bcc902c34c9b")
+)
+	(wire
+	(pts
+		(xy 570.23 374.65) (xy 570.23 377.19)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "4d3e0a19-0350-42fd-ad02-29b7c5719046")
+)
 	(label "GND"
 		(at 39.37 95.25 270)
 		(effects
@@ -20165,16 +20644,6 @@
 			(justify right bottom)
 		)
 		(uuid "96c1b120-0c2d-4147-9478-bdf79d9f7099")
-	)
-	(label "+3V3"
-		(at 511.81 335.28 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ff6bcb90-71e3-4b01-8dba-0bb989c0d9ff")
 	)
 	(label "+3V3"
 		(at 554.99 332.74 270)
@@ -22136,6 +22605,66 @@
 		)
 		(uuid "3d36a19f-4f7d-4f2b-8a0b-37962a155477")
 	)
+	(label "JTAG_VREF"
+		(at 511.81 335.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "19050aa7-9ee1-45d9-9da1-c513e384620f")
+	)
+	(label "JTAG_VREF"
+		(at 502.92 320.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "91a6607a-bf36-49b7-9dff-b60f1d82318f")
+	)
+	(label "+3V3"
+		(at 487.68 320.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e384ae68-0fcb-4720-8f23-2057581f5824")
+	)
+	(label "BELT_SENSE"
+		(at 539.75 377.19 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b8082271-fe3d-4a73-9844-353b5b0e4fc0")
+	)
+	(label "BUZZER_PWM"
+		(at 554.99 377.19 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d86b7985-ae36-4f9d-b840-afb06cc5be91")
+	)
+	(label "IMU_INT1"
+		(at 570.23 377.19 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f7870f4b-acd2-4eca-88b4-ad69c4fa835d")
+	)
 	(no_connect
 	(at 54.61 82.55)
 	(uuid "8d3d0979-10ab-414a-b508-03771acb1cf9")
@@ -22337,6 +22866,15 @@
 		)
 	)
 	(uuid "17a48f64-3840-4c74-a3c2-723e8d81df67")
+)
+	(text "JP1 open by default: ESP-Prog drives its own VDD (3.3 or 5 V by jumper) on J7 pin 1. Bridge only if the probe needs VREF."
+	(at 470 310 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+	)
+	(uuid "0c439208-c608-428c-a327-17a996ccdd94")
 )
 	(sheet_instances
 		(path "/"

@@ -1,7 +1,8 @@
 # QuickLock harness PCB, rev 1 (schematic)
 
-Status: **schematic complete, ERC clean (0 violations), footprints imported to the board.
-Placement and routing not started.** KiCad 10 project: `harness-pcb/`.
+Status: **schematic complete (ERC: 0 violations); board placed and fully routed on 2 layers
+(DRC: 0 unconnected, 0 clearance/width errors). Ready for a human layout review before ordering.**
+KiCad 10 project: `harness-pcb/`. Layout details are in §10.
 
 Scope of rev 1: everything the breadboard prototype does, plus battery, charging and
 fuel gauge, on one board. **No solenoid lock** (spare GPIOs and a VSYS rail are broken out
@@ -144,20 +145,24 @@ every symbol, so KiCad's JLC BOM export picks the numbers up directly.
 | U9 | 1 | MT3608 | SOT-23-6 | C84817 | ext | 0.0546 | 0.055 |
 
 Hand-fitted or not fitted: J3 buzzer header (or solder the leads), J6 expansion header,
-J5 external loop header (DNP), J7 JTAG (DNP), test points, M2 holes.
+J5 external loop header (DNP), J7 JTAG (DNP), JP1 solder jumper (open), test points TP1–TP8, M2 holes.
 
 **Cost:** components **$11.29 USD per board**. A JLC economic-PCBA order of 5 boards is
 about **$24 USD/board** including PCB, setup, stencil and 15 extended-part fees
 (~$18/board for 10), before shipping. Off-board parts you already own: the 1000 mAh cell and
 the SFM-20B buzzer. This is well inside the $50 PCB target.
 
-## 7. Decisions the team should make before layout
+## 7. Decisions
 
-1. **IMU swap.** OK to commit to ICM-42670-P (needs the HAL port), or keep a GY-521 on J6 for the first build?
-2. **Power switch placement.** Recessed/inside the enclosure, or on the outside? (PWR_HOLD covers the "thief flips the switch" case either way, once firmware uses it.)
-3. **Alarm voltage.** 12.6 V is a starting point for ≥90 dB @ 1 m (F11). Measure with the real buzzer. R22 = 300k gives 18.6 V; stay ≤20 V for C16's 25 V rating.
-4. **Connector positions on the enclosure:** USB-C, strap jack, power switch, PAIR button, LED light pipe. These set the board outline.
-5. **2-layer or 4-layer.** 4-layer gives an unbroken ground plane for the radio and IMU for a few dollars more at JLC.
+Settled:
+- **IMU:** ICM-42670-P (needs the HAL port).
+- **Stack-up:** 2-layer.
+- **Edges:** USB-C on a long edge, overhanging; strap jack on a short edge.
+- **Antenna:** overhangs the board edge.
+
+Still open:
+1. **Power switch placement.** Recessed/inside the enclosure, or on the outside? (PWR_HOLD covers the "thief flips the switch" case either way, once firmware uses it.)
+2. **Alarm voltage.** 12.6 V is a starting point for ≥90 dB @ 1 m (F11). Measure with the real buzzer. R22 = 300k gives 18.6 V; stay ≤20 V for C16's 25 V rating.
 
 ## 8. Known caveats and things to verify
 
@@ -175,11 +180,37 @@ the SFM-20B buzzer. This is well inside the $50 PCB target.
 
 ## 9. Next steps
 
-1. Team review of this document and the schematic (`harness-pcb/harness-pcb.kicad_sch`).
-2. Board outline from the enclosure (target roughly 60 × 40 mm), then placement:
-   - ESP32 antenna overhanging or at the board edge, with a copper keep-out.
-   - USB-C, jack, switch and PAIR on edges.
-   - Boost converter (U9/L1/D6/C16) compact and away from the IMU.
-   - IMU near the board centre.
-3. Route, DRC, and generate JLC gerbers/BOM/CPL.
-4. Bring-up order: USB/CH340 + 3V3 rail → flash existing firmware → belt loop, buzzer, LEDs → charger/gauge → IMU after the HAL port.
+1. Team review of the schematic and the layout in KiCad (see §10 for what to look at first).
+2. Tidy silkscreen (reference designators overlapping pads), then generate JLC gerbers/BOM/CPL.
+3. Bring-up order: USB/CH340 + 3V3 rail → flash existing firmware → belt loop, buzzer, LEDs → charger/gauge → IMU after the HAL port.
+
+## 10. Layout (rev 1)
+
+**Board:** 86 × 52 mm, 2-layer, 1.6 mm, 4× M2 holes inset 3.5 mm. GND poured on both layers.
+The board fits inside the design-doc enclosure envelope (102 × 76 mm).
+
+| Edge | Parts |
+|---|---|
+| Top (long) | USB-C (J1), shell 0.7 mm past the edge; PAIR (SW4) and RESET (SW2); a row of 5 LEDs (charge red/green, status R/G/B) for one light-pipe window |
+| Left (short) | 3.5 mm strap jack (J4), barrel ~2 mm past the edge; power slide switch (SW1), lever out; expansion header (J6) |
+| Right (short) | ESP32-WROOM-32E with its PCB antenna overhanging ~6 mm. The board edge sits exactly where the antenna starts, so there is no copper under or beside the antenna (Espressif's preferred option). |
+| Bottom (long) | Battery JST-PH (J2), mouth outward; boost + buzzer driver; buzzer header (J3); BOOT (SW3) |
+
+The IMU sits mid-board, away from the boost inductor. The USB-UART (CH340C) sits next to the USB connector to keep D+/D− short.
+
+**Routing:** Freerouting completed all connections.
+- Tracks: signals at 0.2 mm; VBUS/VBAT/BAT_N/protection FETs/VSYS/+3V3/boost switch node at 0.3 mm (good for the 0.8 A charge current).
+- Clearance: 0.15 mm, needed for the IMU's 0.5 mm-pitch LGA. JLC's 2-layer minimum is 0.127 mm.
+- A 0.6 mm no-track strip runs inside every board edge.
+
+**DRC status:**
+- 0 unconnected, 0 clearance, 0 track-width errors.
+- 18 "hole size" errors: these are the 0.2 mm thermal vias built into the stock ESP32 and TP4056 footprints. JLC drills 0.2 mm as standard; set Board Setup → Constraints → min through-hole to 0.2 mm to clear them.
+- About 60 silkscreen warnings (labels overlapping pads/edges). Cosmetic; JLC clips silk on pads.
+
+**Review these first (autorouted board):**
+- Some long signal runs cross the board (e.g. BELT_SENSE, DTR/RTS, EN). They're fine for these slow signals, but are worth tidying.
+- Check the TP4056's exposed-pad copper and add a few extra GND vias near it for heat (~1 W while charging).
+- Add GND stitching vias around the board edge and near the ESP32 if you touch up the routing.
+- J7 (JTAG) is behind solder jumper JP1 (open). The ESP-Prog drives its own VDD on pin 1 at 3.3 V or 5 V, so only bridge JP1 if your probe needs a reference voltage.
+- Probe pads: TP1 VBAT, TP2 VSYS, TP3 3V3, TP4 BOOST, TP5 GND, TP6 BELT_SENSE, TP7 BUZZER_PWM, TP8 IMU_INT1.
