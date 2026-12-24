@@ -11014,7 +11014,7 @@
 	(exclude_from_sim no)
 	(in_bom yes)
 	(on_board yes)
-	(dnp no)
+	(dnp yes)
 	(uuid "7abb9143-de0f-4ecb-ba95-19f1b155af02")
 	(property "Reference" "J7"
 		(at 519.43 336.55 0)
@@ -11156,7 +11156,7 @@
 	(exclude_from_sim no)
 	(in_bom yes)
 	(on_board yes)
-	(dnp no)
+	(dnp yes)
 	(uuid "d947299d-7b0b-4fc5-8feb-2530d9be7b23")
 	(property "Reference" "J5"
 		(at 250.19 381 0)
@@ -12919,7 +12919,7 @@
 			)
 		)
 	)
-	(property "Value" "10k"
+	(property "Value" "1k"
 		(at 469.9 104.14 0)
 		(effects
 			(font
@@ -12945,7 +12945,7 @@
 			(hide yes)
 		)
 	)
-	(property "LCSC" "C25804"
+	(property "LCSC" "C21190"
 	(id 0)
 	(at 469.9 100.33 0)
 	(effects
@@ -14552,6 +14552,75 @@
 		(project "harness-pcb"
 			(path "/6c2b2bd5-c728-4dfe-88c5-04a27121fbf5"
 				(reference "C2")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol
+	(lib_name "Device:C")
+	(lib_id "Device:C")
+	(at 226.06 95.25 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "1d0f6fda-92b9-420e-ab1d-3f4829837d8e")
+	(property "Reference" "C18"
+		(at 226.06 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "10uF"
+		(at 226.06 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(at 226.06 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 226.06 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "LCSC" "C15850"
+	(id 0)
+	(at 226.06 95.25 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(pin "1"
+	(uuid "54114fdf-bad4-4792-968f-76f69e7873e9")
+)
+	(pin "2"
+	(uuid "ae221b27-7464-4038-9629-b207fb482758")
+)
+	(instances
+		(project "harness-pcb"
+			(path "/6c2b2bd5-c728-4dfe-88c5-04a27121fbf5"
+				(reference "C18")
 				(unit 1)
 			)
 		)
@@ -16864,6 +16933,26 @@
 			(value "IMU_INT1")
 			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
 		)
+)
+	(wire
+	(pts
+		(xy 226.06 91.44) (xy 226.06 88.9)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "9aeaa24a-bf80-40d0-a1fc-860482f6971a")
+)
+	(wire
+	(pts
+		(xy 226.06 99.06) (xy 226.06 101.6)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "4f338ea4-f87c-4d8c-a21b-159af4a3d0ca")
 )
 	(wire
 	(pts
@@ -19765,6 +19854,26 @@
 	)
 	(uuid "4d3e0a19-0350-42fd-ad02-29b7c5719046")
 )
+	(label "VBUS"
+		(at 226.06 88.9 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bef9d97a-9621-419d-819d-865144ac23e4")
+	)
+	(label "GND"
+		(at 226.06 101.6 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ba7cfcd4-8fbe-4ff1-a399-8b8ecc9004a4")
+	)
 	(label "GND"
 		(at 39.37 95.25 270)
 		(effects

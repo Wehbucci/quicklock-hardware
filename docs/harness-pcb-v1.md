@@ -1,7 +1,7 @@
 # QuickLock harness PCB, rev 1 (schematic)
 
-Status: **schematic complete (ERC: 0 violations); board placed and fully routed on 2 layers
-(DRC: 0 unconnected, 0 clearance/width errors). Ready for a human layout review before ordering.**
+Status: **v1.1: ERC 0 violations; DRC 0 errors, 0 unconnected, 0 schematic mismatches. JLCPCB
+order files are in `harness-pcb/fab/`. See §11 for what changed and what to check when ordering.**
 KiCad 10 project: `harness-pcb/`. Layout details are in §10.
 
 Scope of rev 1: everything the breadboard prototype does, plus battery, charging and
@@ -83,7 +83,7 @@ Anything new, such as the lock solenoid, goes on J6 (IO5/18/19), or reuses the J
 
 ## 4. Firmware work this board needs
 
-1. **`imu/imu_hal.c` → ICM-42670-P.** Same address (0x68); WHO_AM_I is 0x67 (the code already tolerates a mismatch). Configure 100 Hz ODR, ±4 g, ±500 dps, ~44 Hz LPF, INT1 data-ready, **push-pull active-high**. Until this lands, set `IMU_RESET_ON_INIT_FAILURE 0` so the rest of the board can be brought up.
+1. **`imu/imu_hal.c` → ICM-42670-P.** Same address (0x68); WHO_AM_I is 0x67 (the code already tolerates a mismatch). Configure 100 Hz ODR, ±4 g, ±500 dps, ~44 Hz LPF, INT1 data-ready, **push-pull active-high**. **Until this lands, motion detection fails silently:** the current MPU-6050 code should get an answer at 0x68, pass the self-test and let the unit arm, but the ICM-42670-P stays asleep and never raises INT1. The belt loop still works. (From reading the code and datasheet; not bench-tested.) Planned for a separate firmware branch.
 2. **`battery_status_task.c`**: read SOC from MAX17048 (0x36, register 0x04) instead of the hard-coded `22`; use ALRT on IO32.
 3. **`led_task.c`**: RGB states; read CHRG_N/STDBY_N/VBUS_DET for F30.
 4. **PAIR button** on IO27 → `ble_task_enter_pairing_mode()`.
@@ -103,7 +103,7 @@ every symbol, so KiCad's JLC BOM export picks the numbers up directly.
 
 | Refs | Qty | Value | Footprint | LCSC | JLC lib | Unit $ | Line $ |
 |---|---|---|---|---|---|---|---|
-| C1, C2, C8, C15 | 4 | 10uF 25V 0805 | C_0805_2012Metric | C15850 | basic | 0.0307 | 0.123 |
+| C1, C2, C8, C15, C18 | 5 | 10uF 25V 0805 | C_0805_2012Metric | C15850 | basic | 0.0307 | 0.154 |
 | C3, C4, C9, C10, C12 | 5 | 100nF | C_0603_1608Metric | C14663 | basic | 0.0048 | 0.024 |
 | C5, C7, C16 | 3 | 22uF 25V | C_1206_3216Metric | C12891 | basic | 0.0903 | 0.271 |
 | C6, C11 | 2 | 1uF | C_0603_1608Metric | C15849 | basic | 0.0136 | 0.027 |
@@ -124,8 +124,8 @@ every symbol, so KiCad's JLC BOM export picks the numbers up directly.
 | Q3, Q4 | 2 | MMBT3904 | SOT-23 | C7420353 | pref | 0.0113 | 0.023 |
 | R1, R2 | 2 | 5.1k | R_0603 | C23186 | basic | 0.0015 | 0.003 |
 | R3 | 1 | 1.5k | R_0603 | C22843 | basic | 0.0020 | 0.002 |
-| R4, R5, R10, R11, R16–R19, R23, R27, R32 | 11 | 10k | R_0603 | C25804 | basic | 0.0017 | 0.019 |
-| R6, R7, R9, R28 | 4 | 1k | R_0603 | C21190 | basic | 0.0015 | 0.006 |
+| R4, R5, R10, R16–R19, R23, R27, R32 | 10 | 10k | R_0603 | C25804 | basic | 0.0017 | 0.019 |
+| R6, R7, R9, R11, R28 | 5 | 1k | R_0603 | C21190 | basic | 0.0015 | 0.008 |
 | R8, R25 | 2 | 100 | R_0603 | C22775 | basic | 0.0017 | 0.003 |
 | R12, R14, R15, R24, R26 | 5 | 100k | R_0603 | C25803 | basic | 0.0026 | 0.013 |
 | R13 | 1 | 68k | R_0603 | C23231 | basic | 0.0016 | 0.002 |
@@ -147,7 +147,7 @@ every symbol, so KiCad's JLC BOM export picks the numbers up directly.
 Hand-fitted or not fitted: J3 buzzer header (or solder the leads), J6 expansion header,
 J5 external loop header (DNP), J7 JTAG (DNP), JP1 solder jumper (open), test points TP1–TP8, M2 holes.
 
-**Cost:** components **$11.29 USD per board**. A JLC economic-PCBA order of 5 boards is
+**Cost:** components **$11.32 USD per board**. A JLC economic-PCBA order of 5 boards is
 about **$24 USD/board** including PCB, setup, stencil and 15 extended-part fees
 (~$18/board for 10), before shipping. Off-board parts you already own: the 1000 mAh cell and
 the SFM-20B buzzer. This is well inside the $50 PCB target.
@@ -181,7 +181,7 @@ Still open:
 ## 9. Next steps
 
 1. Team review of the schematic and the layout in KiCad (see §10 for what to look at first).
-2. Tidy silkscreen (reference designators overlapping pads), then generate JLC gerbers/BOM/CPL.
+2. Done in v1.1: silkscreen tidied, JLC gerbers/BOM/CPL generated (§11).
 3. Bring-up order: USB/CH340 + 3V3 rail → flash existing firmware → belt loop, buzzer, LEDs → charger/gauge → IMU after the HAL port.
 
 ## 10. Layout (rev 1)
@@ -204,13 +204,45 @@ The IMU sits mid-board, away from the boost inductor. The USB-UART (CH340C) sits
 - A 0.6 mm no-track strip runs inside every board edge.
 
 **DRC status:**
-- 0 unconnected, 0 clearance, 0 track-width errors.
-- 18 "hole size" errors: these are the 0.2 mm thermal vias built into the stock ESP32 and TP4056 footprints. JLC drills 0.2 mm as standard; set Board Setup → Constraints → min through-hole to 0.2 mm to clear them.
-- About 60 silkscreen warnings (labels overlapping pads/edges). Cosmetic; JLC clips silk on pads.
+- 0 errors, 0 unconnected, 0 schematic parity issues (v1.1).
+- The minimum through-hole rule is now 0.2 mm, for the thermal vias in the stock ESP32 and TP4056 footprints.
+- 8 silkscreen warnings remain: the USB and strap-jack outlines, which overhang the edge on purpose.
 
 **Review these first (autorouted board):**
 - Some long signal runs cross the board (e.g. BELT_SENSE, DTR/RTS, EN). They're fine for these slow signals, but are worth tidying.
 - Check the TP4056's exposed-pad copper and add a few extra GND vias near it for heat (~1 W while charging).
-- Add GND stitching vias around the board edge and near the ESP32 if you touch up the routing.
+- GND stitching vias were added in v1.1. Re-run DRC with "refill all zones" after any routing change.
 - J7 (JTAG) is behind solder jumper JP1 (open). The ESP-Prog drives its own VDD on pin 1 at 3.3 V or 5 V, so only bridge JP1 if your probe needs a reference voltage.
 - Probe pads: TP1 VBAT, TP2 VSYS, TP3 3V3, TP4 BOOST, TP5 GND, TP6 BELT_SENSE, TP7 BUZZER_PWM, TP8 IMU_INT1.
+
+## 11. v1.1 changes and ordering
+
+**Changed from v1**
+
+| Change | Why |
+|---|---|
+| C18 (10 µF) added beside U2 | The TP4056's nearest input capacitor was 19 mm away |
+| R11 10 kΩ → 1 kΩ | Turns Q2 on about 10× faster when USB is unplugged, shortening a dip on VSYS |
+| 103 GND stitching vias (there were 6) | About half the ground pour was cut off by routing and dropped; it now covers about 5,830 mm² (was 4,700) |
+| + / − marks at J2 and J3, battery warning on the back | There is no reverse-polarity protection on the cell |
+| No copper pour under the IMU on the back layer | TDK layout guidance (AN-000393) |
+| J5 and J7 flagged "do not populate" | They were only labelled DNP |
+| Labels moved off pads; 0.2 mm minimum hole rule | Clears the DRC noise |
+| "Power" net class stored as patterns | KiCad 10 deleted the old assignments when it closed |
+
+**Files in `harness-pcb/fab/`:** `gerbers_JLCPCB.zip`, `BOM_JLCPCB.csv`, `CPL_JLCPCB.csv`, and
+`placement_reference_top.png` for comparing against JLCPCB's preview. Regenerate all of them after any board change.
+
+**Order settings:** 2 layers, 1.6 mm, 1 oz, assemble top side, quantity 5. Turn on "Confirm Parts Placement".
+
+**Check before paying**
+1. **Part rotation.** The CPL uses community rotation corrections that could not be checked against JLCPCB's own
+   library. In the preview, compare pin 1 on U1–U9, Q1–Q6 and D3–D8, and the direction of J1, J2, J4 and SW1,
+   with `placement_reference_top.png`.
+2. **Overhanging parts.** J1, J4, SW1 and U7 pass the board edge, and JLCPCB's terms ask for 2.5 mm from part body
+   to edge. Ask support to confirm, or accept edge rails if they add them.
+3. **Battery polarity.** Measure the pack: red must reach the pad marked +.
+4. **Not assembled by JLCPCB:** J3 and J6 (hand-solder), J5 and J7 (leave empty).
+
+**Cost in CAD** (1 USD = 1.4364 CAD on 2026-12-23, using the prices from 2026-11-27 above): parts about $16;
+assembled about $35 per board for 5, before shipping and tax. Staying with the MPU-6050 would add about $27 per board.

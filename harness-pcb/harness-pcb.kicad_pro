@@ -152,7 +152,7 @@
         "min_silk_clearance": 0.0,
         "min_text_height": 0.8,
         "min_text_thickness": 0.08,
-        "min_through_hole_diameter": 0.3,
+        "min_through_hole_diameter": 0.2,
         "min_track_width": 0.2,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.5,
@@ -532,45 +532,55 @@
       "version": 5
     },
     "net_colors": {},
-    "netclass_assignments": {
-      "/+3V3": [
-        "Power"
-      ],
-      "/BAT_N": [
-        "Power"
-      ],
-      "/BOOST_OUT": [
-        "Power"
-      ],
-      "/BOOST_SW": [
-        "Power"
-      ],
-      "/BUZ_N": [
-        "Power"
-      ],
-      "/GND": [
-        "Power"
-      ],
-      "/PROT_D": [
-        "Power"
-      ],
-      "/VBAT": [
-        "Power"
-      ],
-      "/VBUS": [
-        "Power"
-      ],
-      "/VSYS": [
-        "Power"
-      ]
-    },
-    "netclass_patterns": []
+    "netclass_assignments": {},
+    "netclass_patterns": [
+      {
+        "netclass": "Power",
+        "pattern": "/+3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/BAT_N"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/BOOST_OUT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/BOOST_SW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/BUZ_N"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/GND"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/PROT_D"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VBAT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VBUS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VSYS"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "fab/gerbers/",
       "specctra_dsn": "",
       "step": "",
       "vrml": ""
